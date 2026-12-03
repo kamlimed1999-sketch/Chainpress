@@ -1,0 +1,6 @@
+{
+  "name": "Chainpress",
+  "description": "An editorial paper-and-ink daily word-chain and tile-logic puzzle game with crisp card animations, a three-tier hint system, cloud-synced streaks, and spoiler-free result grids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

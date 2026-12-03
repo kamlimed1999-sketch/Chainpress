@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserStats": {
+      "title": "UserStats",
+      "description": "Player streak statistics and solve history summary synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user ID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown in account badge.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Active consecutive daily puzzle solve streak."
+        },
+        "maxStreak": {
+          "type": "integer",
+          "description": "All-time longest daily puzzle solve streak."
+        },
+        "lastDailyDate": {
+          "type": "string",
+          "description": "Calendar date YYYY-MM-DD of the most recent daily solve, or empty string.",
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total completed puzzles across all modes."
+        },
+        "gamesWon": {
+          "type": "integer",
+          "description": "Total puzzles solved without forfeiting."
+        },
+        "optimalSolves": {
+          "type": "integer",
+          "description": "Total puzzles solved in par steps with zero Tier 3 reveals."
+        },
+        "stepDistribution": {
+          "type": "object",
+          "description": "Histogram mapping step counts to frequency."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "currentStreak",
+        "maxStreak",
+        "lastDailyDate",
+        "gamesPlayed",
+        "gamesWon",
+        "optimalSolves",
+        "stepDistribution",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PuzzleRecord": {
+      "title": "PuzzleRecord",
+      "description": "Individual daily, archive, or practice puzzle attempt and spoiler-free result.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner user ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "puzzleKey": {
+          "type": "string",
+          "description": "Unique puzzle key such as daily-2026-12-02 or practice-1733177000.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["daily", "archive", "practice"],
+          "description": "Puzzle mode identifier.",
+          "maxLength": 16
+        },
+        "dateStr": {
+          "type": "string",
+          "description": "Associated YYYY-MM-DD puzzle date or empty string for practice.",
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "won", "forfeited"],
+          "description": "Current puzzle completion state.",
+          "maxLength": 16
+        },
+        "rungs": {
+          "type": "array",
+          "description": "Ordered list of word rungs played so far, starting with the anchor word."
+        },
+        "hintTiers": {
+          "type": "array",
+          "description": "Highest hint tier (0..3) used on each corresponding rung step."
+        },
+        "parSteps": {
+          "type": "integer",
+          "description": "Optimal par step count for the puzzle."
+        },
+        "stepsUsed": {
+          "type": "integer",
+          "description": "Number of moves made by the player."
+        },
+        "shareGrid": {
+          "type": "string",
+          "description": "Spoiler-free emoji/block grid summary for sharing.",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "puzzleKey",
+        "mode",
+        "dateStr",
+        "status",
+        "rungs",
+        "hintTiers",
+        "parSteps",
+        "stepsUsed",
+        "shareGrid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserStats" },
+      "description": "Owner-only player statistics and streak document."
+    },
+    "/users/{userId}/puzzles/{puzzleKey}": {
+      "schema": { "$ref": "#/entities/PuzzleRecord" },
+      "description": "Owner-only puzzle progress and completion records."
+    }
+  }
+}

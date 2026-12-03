@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Chainpress" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>Chainpress — Daily Word-Chain & Tile-Logic Puzzle</title>
+    <meta
+      name="description"
+      content="Bridge word-ladder cards with per-rung tile logic constraints, a three-tier hint system, cloud-synced streaks, and spoiler-free result grids."
+    />
+    <meta property="og:title" content="Chainpress — Daily Word-Chain & Tile-Logic Puzzle" />
+    <meta
+      property="og:description"
+      content="Bridge word-ladder cards with per-rung tile logic constraints, a three-tier hint system, cloud-synced streaks, and spoiler-free result grids."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        var root = document.getElementById('root');
+        if (root) {
+          var wrap = document.createElement('div');
+          wrap.style.cssText = 'min-height:100vh;background:#FAF8F5;color:#18181B;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;';
+          var card = document.createElement('div');
+          card.style.cssText = 'max-width:560px;width:100%;background:#FFFFFF;border:1px solid #E4E0D8;border-radius:16px;padding:28px;box-shadow:0 4px 16px rgba(24,24,27,0.06);direction:rtl;text-align:right;line-height:1.8;';
+          var h1 = document.createElement('h1');
+          h1.style.cssText = 'margin:0 0 12px;font-size:22px;font-weight:700;color:#18181B;';
+          h1.textContent = 'تشغيل لعبة Chainpress على Windows';
+          var p1 = document.createElement('p');
+          p1.style.cssText = 'margin:0 0 14px;font-size:15px;color:#52525B;';
+          p1.textContent = 'الملف index.html هو ملف الكود المصدري (React + TypeScript) ولا يمكن تشغيله بفتحه مباشرة عبر file://.';
+          var list = document.createElement('ol');
+          list.style.cssText = 'margin:0 0 16px;padding-inline-start:20px;font-size:15px;color:#18181B;';
+          var items = [
+            'لتشغيل اللعبة محلياً على Windows: ثبّت Node.js من nodejs.org ثم شغّل الملف Start-Chainpress-Windows.bat بنقرتين.',
+            'أو بدون تثبيت Node.js: افتح رابط اللعبة المباشر أو انشرها على GitHub Pages ثم اضغط على زر «تثبيت التطبيق» في متصفح Edge أو Chrome.'
+          ];
+          items.forEach(function (txt) {
+            var li = document.createElement('li');
+            li.style.marginBottom = '8px';
+            li.textContent = txt;
+            list.appendChild(li);
+          });
+          var p2 = document.createElement('p');
+          p2.style.cssText = 'margin:0;padding-top:12px;border-top:1px solid #E4E0D8;font-size:13px;color:#71717A;direction:ltr;text-align:left;';
+          p2.textContent = 'Windows Tip: Run Start-Chainpress-Windows.bat (requires Node.js), or open the hosted GitHub Pages / AI Studio URL in Edge or Chrome and click Install App.';
+          card.appendChild(h1);
+          card.appendChild(p1);
+          card.appendChild(list);
+          card.appendChild(p2);
+          wrap.appendChild(card);
+          root.appendChild(wrap);
+        }
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
